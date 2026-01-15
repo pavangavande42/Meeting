@@ -1,18 +1,439 @@
-# This .gitignore is appropriate for repositories deployed to GitHub Pages and using
-# a Gemfile as specified at https://github.com/github/pages-gem#conventional
+<!DOCTYPE html>
+<html lang="en">
 
-# Basic Jekyll gitignores (synchronize to Jekyll.gitignore)
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+        integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+    <link rel="stylesheet" href="bootstrapcss.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/5968/5968672.png">
+    <title>Introduction . Bootsrap v4.6</title>
 
-# Additional Ruby/bundler ignore for when you run: bundle install
-/vendor
+    <style>
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
 
-# Specific ignore for GitHub Pages
-# GitHub Pages will always use its own deployed version of pages-gem 
-# This means GitHub Pages will NOT use your Gemfile.lock and therefore it is
-# counterproductive to check this file into the repository.
-# Details at https://github.com/github/pages-gem/issues/768
-Gemfile.lock
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background-color: #f1f1f1;
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <header class="container-fluid navbar navbar-expand navbar-dark flex-column flex-md-row "
+        style="background-color: #7952B3; position: fixed;z-index: 1;">
+        <a class="navbar-brand mr-0 mr-md-2" href="/" aria-label="Bootstrap">
+            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" class="d-block text-light"
+                viewBox="0 0 612 612" role="img" focusable="false">
+                <title>Bootstrap</title>
+                <path fill="currentColor"
+                    d="M510 8a94.3 94.3 0 0 1 94 94v408a94.3 94.3 0 0 1-94 94H102a94.3 94.3 0 0 1-94-94V102a94.3 94.3 0 0 1 94-94h408m0-8H102C45.9 0 0 45.9 0 102v408c0 56.1 45.9 102 102 102h408c56.1 0 102-45.9 102-102V102C612 45.9 566.1 0 510 0z" />
+                <path fill="currentColor"
+                    d="M196.77 471.5V154.43h124.15c54.27 0 91 31.64 91 79.1 0 33-24.17 63.72-54.71 69.21v1.76c43.07 5.49 70.75 35.82 70.75 78 0 55.81-40 89-107.45 89zm39.55-180.4h63.28c46.8 0 72.29-18.68 72.29-53 0-31.42-21.53-48.78-60-48.78h-75.57zm78.22 145.46c47.68 0 72.73-19.34 72.73-56s-25.93-55.37-76.46-55.37h-74.49v111.4z" />
+            </svg>
+        </a>
+
+        <div class="navbar-nav-scroll ">
+            <ul class="navbar-nav bd-navbar-nav flex-row">
+                <li class="nav-item">
+                    <a class="nav-link text-light" href="https://getbootstrap.com/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-light"
+                        href="https://getbootstrap.com/docs/4.6/getting-started/introduction/">Documentation</a>
+                </li>
+                <li class="nav-item ">
+                    <a class="nav-link text-light" href="https://getbootstrap.com/docs/4.6/examples/">Examples</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-light" href="#" target="https://icons.getbootstrap.com/">Icons</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-light" href="https://expo.getbootstrap.com/" target="_blank">Expo</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-light" href="https://blog.getbootstrap.com/" target="_blank">Blog</a>
+                </li>
+            </ul>
+        </div>
+
+        <ul class="navbar-nav ml-md-auto">
+            <li class="nav-item dropdown">
+                <button class="btn nav-link dropdown-toggle mr-md-2" data-toggle="dropdown" aria-expanded="false">
+                    <span class="text-light"> v4.6</span>
+                </button>
+                <div class="dropdown-menu dropdown-menu-md-right">
+                    <a class="dropdown-item active" href="#">Latest (4.6.x)</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item"
+                        href="https://getbootstrap.com/docs/5.1/getting-started/introduction/">5.1.x</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="https://getbootstrap.com/docs/3.4/">v3.4.1</a>
+                    <a class="dropdown-item" href="https://getbootstrap.com/2.3.2/">v2.3.2</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="https://getbootstrap.com/docs/versions/">All versions</a>
+                </div>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#" target="_blank">
+                    <i class="fa-brands fa-github text-light"></i>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link  text-light" href="#" target="_blank">
+                    <i class="fa-brands fa-twitter"></i>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link " href="#" target="_blank">
+                    <i class="fa-solid fa-comment text-light"></i>
+                </a>
+            </li>
+        </ul>
+
+        <a class="btn  d-none d-lg-inline-block mb-3 mb-md-0 ml-md-3 "
+            style="border:1px solid #ffe484;color: #ffe484;font-weight: 500;" href="#">Download</a>
+    </header>
+
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-3 col-xl-2" style="position: fixed;">
+                <form role="search" class="bd d-flex align-items-center border " style="width: 208px;">
+                    <input type="search" class="form-control " id="search-input" placeholder="Search"
+                        style="margin-top: 35%;">
+                    <button class="btn bd-search-docs-toggle d-md-none p-0 ml-3" type="button" data-toggle="collapse"
+                        data-target="#collapse" aria-controls="collapse" aria-expanded="false"
+                        aria-label="Toggle docs navigation">
+                        <i class="fa-solid fa-ellipsis-vertical"></i>
+                    </button>
+                </form>
+
+                <div class="collapse j-g d-md-block row sidebar border w-100" id="collapse">
+                    <nav class="links" aria-label="Main navigation">
+                        <div class="item active">
+                            <a class="link" href="file:///C:/Users/jaydi/Desktop/bootstrap%20website/bootstrap.html">
+                                Getting started
+                            </a>
+                            <ul class="nav bd-sidenav">
+                                <li class="active sidenav-active">
+                                    <a
+                                        href="https://getbootstrap.com/docs/4.6/getting-started/introduction/">Introduction</a>
+                                </li>
+                                <li>
+                                    <a href="https://getbootstrap.com/docs/4.6/getting-started/download/">Download</a>
+                                </li>
+                                <li>
+                                    <a href="https://getbootstrap.com/docs/4.6/getting-started/contents/">Contents</a>
+                                </li>
+                                <li>
+                                    <a href="https://getbootstrap.com/docs/4.6/getting-started/browsers-devices/">Browsers
+                                        &amp; devices</a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="https://getbootstrap.com/docs/4.6/getting-started/javascript/">JavaScript</a>
+                                </li>
+                                <li>
+                                    <a href="https://getbootstrap.com/docs/4.6/getting-started/theming/">Theming</a>
+                                </li>
+                                <li>
+                                    <a href="https://getbootstrap.com/docs/4.6/getting-started/build-tools/">Build
+                                        tools</a>
+                                </li>
+                                <li>
+                                    <a href="https://getbootstrap.com/docs/4.6/getting-started/webpack/">Webpack</a>
+                                </li>
+                                <li>
+                                    <a
+                                        href="https://getbootstrap.com/docs/4.6/getting-started/accessibility/">Accessibility</a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="item">
+                            <a class="link" href="https://getbootstrap.com/docs/4.6/layout/overview/">
+                                Layout
+                            </a>
+                        </div>
+
+                        <div class="item">
+                            <a class="link" href="https://getbootstrap.com/docs/4.6/content/reboot/">
+                                Content
+                            </a>
+                        </div>
+
+                        <div class="item">
+                            <a class="link" href="https://getbootstrap.com/docs/4.6/components/alerts/">
+                                Components
+                            </a>
+                        </div>
+
+                        <div class="item">
+                            <a class="link" href="https://getbootstrap.com/docs/4.6/utilities/borders/">
+                                Utilities
+                            </a>
+                        </div>
+
+                        <div class="item">
+                            <a class="link" href="https://getbootstrap.com/docs/4.6/extend/approach/">
+                                Extend
+                            </a>
+                        </div>
+
+                        <div class="item">
+                            <a class="link" href="https://getbootstrap.com/docs/4.6/migration/">
+                                Migration
+                            </a>
+                        </div>
+
+                        <div class="item">
+                            <a class="link" href="https://getbootstrap.com/docs/4.6/about/overview/">
+                                About
+                            </a>
+                        </div>
+
+                        <div class="item">
+                            <a class="link" href="https://getbootstrap.com/docs/4.6/end-of-life/">
+                                End of Life
+                            </a>
+                        </div>
+
+                        <div class="item">
+                            <a class="link" href="#">
+
+                            </a>
+                        </div>
+
+
+
+                    </nav>
+                </div>
+
+
+
+
+
+
+
+
+
+
+
+            </div>
+            <div class="container" style="margin-left: 20%; margin-top: 5%;">
+                <div class="row">
+
+
+                    <div class="col-6 pt-4">
+                        <h1>Introduction</h1>
+                        <P class="get-started">Get started with Bootstrap, the world’s most popular framework for
+                            building responsive, mobile-first sites, with jsDelivr and a template starter page.</P>
+                        <div class="card ad-card shadow-sm p-2 mt-4 border-0 background-color">
+                            <div class="d-flex align-items-center">
+                                <a
+                                    href="https://aws.amazon.com/ai/generative-ai/?trk=caaf2e11-094b-4442-974d-e794641c6392&sc_channel=display+ads&dclid=COLgiPDi5pADFVelZgIdzcgl3g&gad_source=7&gad_campaignid=22992553843">
+                                    <img src="file:///C:/Users/jaydi/Desktop/bootstrap%20website/1987031cd90ec381500ffc65aa8a615403e68c42.png"
+                                        alt="AWS Ad" class="ad-img rounded mr-3"></a>
+                                <div>
+                                    <p class="mb-1">AWS offers a range of generative AI services to help developers
+                                        innovate faster.</p>
+                                    <small class="text-muted">ads via Carbon</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h1 class="pt-5 quick-start">Quick start </h1>
+                        <p>Looking to quickly add Bootstrap to your project? Use jsDelivr, a free open source CDN. Using
+                            a package manager or need to download the source files? <a
+                                href="https://getbootstrap.com/docs/4.6/getting-started/download/"> Head to the
+                                downloads page.</a> </p>
+
+                        <h1 class="pt-2 quick-start">CSS </h1>
+                        <p>Copy-paste the stylesheet
+                            <link> into your
+
+                            <head> before all other stylesheets to load our CSS.
+                        </p>
+
+                        <img src="file:///C:/Users/jaydi/Desktop/bootstrap%20website/Screenshot%202025-11-08%20100510.png"
+                            alt="image path">
+
+                        <h1 class="pt-4">JS</h1>
+                        <p>Many of our components require the use of JavaScript to function. Specifically, they require
+                            <a href="https://jquery.com/"> jQuery</a>, <a
+                                href="https://floating-ui.com/?utm_source=popper.js.org">Popper</a>, and our own
+                            JavaScript plugins. We use <a
+                                href="https://blog.jquery.com/2016/06/09/jquery-3-0-final-released/">jQuery’s slim
+                                build</a>, but the full version is also supported.
+                        </p>
+
+                        <p>Place <b>one of the following</b> near the end of your pages, right before the closing tag,
+                            to enable them. jQuery must come first, then Popper, and then our JavaScript plugins.</p>
+
+                        <h1 class="pt-2">Bundle</h1>
+
+                        <p>Include every Bootstrap JavaScript plugin with one of our two bundles. Both <span
+                                class="bund"> bootstrap.bundle.js </span> and <span class="bund">
+                                bootstrap.bundle.min.js </span> include <a
+                                href="https://floating-ui.com/?utm_source=popper.js.org">Popper</a> for our tooltips and
+                            popovers, but not <a href="https://jquery.com/">jQuery</a>. Include jQuery first, then a
+                            Bootstrap JavaScript bundle. For more information about what’s included in Bootstrap, please
+                            see our <a
+                                href="https://getbootstrap.com/docs/4.6/getting-started/contents/#precompiled-bootstrap">contents</a>
+                            section.</p>
+
+                        <img src="file:///C:/Users/jaydi/Desktop/bootstrap%20website/Screenshot%202025-11-08%20101049.png"
+                            alt="path image">
+
+
+                        <h1 class="pt-4">Separate</h1>
+                        <p>If you decide to go with the separate scripts solution, Popper must come first (if you’re
+                            using tooltips or popovers), and then our JavaScript plugins.</p>
+
+                        <img src="file:///C:/Users/jaydi/Desktop/bootstrap%20website/Screenshot%202025-11-08%20101540.png"
+                            alt="path image">
+
+
+                        <h1 class="pt-4">Components</h1>
+                        <p>Curious which components explicitly require jQuery, our JavaScript, and Popper? Click the
+                            show components link below. If you’re unsure about the page structure, keep reading for an
+                            example page template.</p>
+
+                        <!-- Default dropleft button -->
+                        <div class="btn-group dropbottom">
+                            <button type="button" class="btn text-primary dropdown-toggle" data-toggle="dropdown"
+                                aria-expanded="false">
+                                Show components requiring JavaScript
+                            </button>
+                            <div class="dropdown-menu">
+
+                                <ul class="circle">
+
+                                    <li>Alerts for dismissing</li>
+                                    <li>Buttons for toggling states and checkbox/radio functionality</li>
+                                    <li>Carousel for all slide behaviors, controls, and indicators</li>
+                                    <li>Collapse for toggling visibility of content</li>
+                                    <li>Dropdowns for displaying and positioning (also requires <a
+                                            href="https://floating-ui.com/?utm_source=popper.js.org">popper</a> )</li>
+                                </ul>
+                            </div>
+                        </div>
+
+
+                        <h1 class="pt-4">Starter template</h1>
+                        <p>Be sure to have your pages set up with the latest design and development standards. That
+                            means using an HTML5 doctype and including a viewport meta tag for proper responsive
+                            behaviors. Put it all together and your pages should look like this:</p>
+                        <img src="file:///C:/Users/jaydi/Desktop/bootstrap%20website/Screenshot%202025-11-08%20104749.png"
+                            alt="full path image">
+
+                        <p class="pt-4">That’s all you need for overall page requirements. Visit the <a
+                                href="https://getbootstrap.com/docs/4.6/layout/overview/">Layout docs</a> or <a
+                                href="https://getbootstrap.com/docs/4.6/examples/">our official examples</a> to start
+                            laying out your site’s content and components.</p>
+
+                        <h1 class="pt-4">Important globals</h1>
+                        <p>Bootstrap employs a handful of important global styles and settings that you’ll need to be
+                            aware of when using it, all of which are almost exclusively geared towards the normalization
+                            of cross browser styles. Let’s dive in.</p>
+
+                        <h1 class="pt-4">HTML5 doctype</h1>
+                        <p>Bootstrap requires the use of the HTML5 doctype. Without it, you’ll see some funky incomplete
+                            styling, but including it shouldn’t cause any considerable hiccups.</p>
+                        <img src="file:///C:/Users/jaydi/Desktop/bootstrap%20website/Screenshot%202025-11-08%20105229.png"
+                            alt="image">
+
+                        <h1 class="pt-4">Responsive meta tag</h1>
+                        <p>Bootstrap is developed mobile first, a strategy in which we optimize code for mobile devices
+                            first and then scale up components as necessary using CSS media queries. To ensure proper
+                            rendering and touch zooming for all devices, <b>add the responsive viewport meta tag to your
+                            </b> .</p>
+
+                        <img src="file:///C:/Users/jaydi/Desktop/bootstrap%20website/Screenshot%202025-11-08%20105559.png"
+                            alt="image">
+
+                        <p>You can see an example of this in action in the <a
+                                href="https://getbootstrap.com/docs/4.6/getting-started/introduction/#starter-template">starter
+                                template.</a></p>
+
+                        <h1 class="pt-4">Box-sizing</h1>
+                        <p>For more straightforward sizing in CSS, we switch the global <span
+                                class="text-danger">box-sizing </span> value from
+                            <span class="text-danger"> content-box </span> to border-box. This ensures <span
+                                class="text-danger"> padding </span> does not affect the final computed width of an
+                            element, but it can cause problems with some third party software like Google Maps and
+                            Google Custom Search Engine.
+                        </p>
+
+                        <p class="pt-1">On the rare occasion you need to override it, use something like the following:
+                        </p>
+
+                        <img src="file:///C:/Users/jaydi/Desktop/bootstrap%20website/Screenshot%202025-11-10%20103943.png"
+                            alt="image">
+                        <p>With the above snippet, nested elements—including generated content via <span
+                                class="text-danger">::before </span> and <span class="text-danger">::after—will </span>
+                            all inherit the specified <span class="text-danger"> box-sizing</span> for that <span
+                                class="text-danger">.selector-for-some-widget.</span></p>
+
+                        <p class="pt-2">Learn more about <a href="https://css-tricks.com/box-sizing/">box model and
+                                sizing at CSS Tricks.</a></p>
+
+                        <h1 class="pt-4">Reboot</h1>
+                        <p>For improved cross-browser rendering, we use <a
+                                href="https://getbootstrap.com/docs/4.6/content/reboot/">Reboot</a> to correct
+                            inconsistencies across browsers and devices while providing slightly more opinionated resets
+                            to common HTML elements.</p>
+
+                        <h1 class="pt-4">Community</h1>
+                        <p>Stay up to date on the development of Bootstrap and reach out to the community with these
+                            helpful resources.</p>
+
+
+
+                    </div>
+
+
+                    <div class="col-6 pt-4">
+                        <a
+                            href="https://github.com/twbs/bootstrap/blob/v4.6.2/site/content/docs/4.6/getting-started/introduction.md"><button
+                                class="btn btn-outline-secondary view-btn">View on GitHub</button></a>
+
+
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
+        crossorigin="anonymous"></script>
+
+</body>
+
+</html>
